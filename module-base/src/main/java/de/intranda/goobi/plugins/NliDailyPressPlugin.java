@@ -23,7 +23,6 @@ import java.util.Map;
 import org.apache.commons.configuration.ConfigurationException;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang.StringUtils;
@@ -48,6 +47,7 @@ import de.intranda.goobi.model.NewspaperIssue.IssueType;
 import de.intranda.goobi.model.NewspaperManager;
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.BeanHelper;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.HelperSchritte;
@@ -287,7 +287,7 @@ public @Data class NliDailyPressPlugin implements IAdministrationPlugin, IPlugin
     private XMLConfiguration getConfig() {
         if (this.config == null) {
             this.config = ConfigPlugins.getPluginConfig(PLUGIN_NAME);
-            this.config.setExpressionEngine(new XPathExpressionEngine());
+            this.config.setExpressionEngine(new SafeXPathExpressionEngine());
         }
         return this.config;
     }
